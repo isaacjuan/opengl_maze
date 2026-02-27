@@ -1,0 +1,46 @@
+[  6%] Building CXX object CMakeFiles/opengl_maze.dir/src/StructureBuilder.cpp.o
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:164:5: error: expected unqualified-id before ‘if’
+  164 |     if (repeater->children.empty()) {
+      |     ^~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:171:44: error: ‘repeater’ no se declaró en este ámbito
+  171 |     std::shared_ptr<QMLElement> delegate = repeater->children[0];
+      |                                            ^~~~~~~~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:178:16: error: ‘repeater’ no se declaró en este ámbito
+  178 |     auto obs = repeater->getObservable("model");
+      |                ^~~~~~~~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:181:5: error: expected unqualified-id before ‘if’
+  181 |     if (std::holds_alternative<std::vector<float>>(modelVal)) {
+      |     ^~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:186:7: error: expected unqualified-id before ‘else’
+  186 |     } else if (std::holds_alternative<int>(modelVal)) {
+      |       ^~~~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:189:7: error: expected unqualified-id before ‘else’
+  189 |     } else if (std::holds_alternative<float>(modelVal)) {
+      |       ^~~~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:194:5: error: expected unqualified-id before ‘if’
+  194 |     if (modelCount <= 0 || modelCount > 1000) {
+      |     ^~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:200:5: error: ‘repeater’ no nombra a un tipo
+  200 |     repeater->children.clear();
+      |     ^~~~~~~~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:203:5: error: expected unqualified-id before ‘for’
+  203 |     for (int i = 0; i < modelCount; ++i) {
+      |     ^~~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:203:21: error: ‘i’ no nombra a un tipo
+  203 |     for (int i = 0; i < modelCount; ++i) {
+      |                     ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:203:37: error: expected unqualified-id before ‘++’ token
+  203 |     for (int i = 0; i < modelCount; ++i) {
+      |                                     ^~
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:274:10: error: ‘cout’ en el espacio de nombres ‘std’ no nombra un tipo
+  274 |     std::cout << "Repeater expansion complete. New child count: " << repeater->children.size() << std::endl;
+      |          ^~~~
+En el fichero incluido desde /home/juan/Sync/opengl_maze/src/QMLParser.h:12,
+                 desde /home/juan/Sync/opengl_maze/src/StructureBuilder.h:4,
+                 desde /home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:1:
+/usr/include/c++/15.2.1/iostream:65:18: nota: ‘std::cout’ se declara aquí
+   65 |   extern ostream cout;          ///< Linked to standard output
+      |                  ^~~~
+make[2]: *** [CMakeFiles/opengl_maze.dir/build.make:191: CMakeFiles/opengl_maze.dir/src/StructureBuilder.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/opengl_maze.dir/all] Error 2
+make: *** [Makefile:91: all] Error 2

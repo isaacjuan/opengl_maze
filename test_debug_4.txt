@@ -1,0 +1,836 @@
+Loading QML file from command line: ../examples/offset_demos/structure_component_test.qml
+libdecor-gtk-WARNING: Failed to initialize GTK
+Failed to load plugin 'libdecor-gtk.so': failed to init
+Creating window...
+Window created successfully
+Context made current
+Window shown and focused
+V-Sync disabled
+Initializing GLEW...
+GLEW initialized successfully
+OpenGL Version: 4.6 (Core Profile) Mesa 25.3.2-arch1.2
+GLSL Version: 4.60
+OpenGL configured (MSAA enabled)
+Creating shadow map...
+Shadow map created
+Loading shaders...
+Shaders loaded
+Loading texture...
+Texture loaded
+Loading 3D structure...
+Base Dir: ../examples/offset_demos
+
+=== Estructura QML parseada ===
+Structure (id: component_demo) {
+  bottom: 0
+  centerX: 0
+  centerY: 0
+  height: 0
+  id: "component_demo"
+  right: 0
+  topZ: 0
+  width: 0
+  x: 0
+  y: 0
+  z: 0
+  Floor (id: floor) {
+    baseZ: 0
+    bottom: 10
+    centerX: 20
+    centerY: 10
+    height: 0
+    id: "floor"
+    length: 20
+    right: 30
+    thickness: 0.1
+    topZ: 0
+    width: 20
+    x: 10
+    y: 10
+    z: 0
+  }
+  TBeam {
+    bottom: 0
+    centerX: 0
+    centerY: 0
+    height: 0
+    right: 0
+    topZ: 0
+    width: 0
+    x: 0
+    y: 0
+    z: 0
+  }
+  TBeam {
+    bottom: 5
+    centerX: 5
+    centerY: 5
+    height: 0
+    right: 5
+    topZ: 0
+    width: 0
+    x: 5
+    y: 5
+    z: 0
+  }
+  Sun {
+    azimuth: 135
+    bottom: 0
+    centerX: 0
+    centerY: 0
+    elevation: 60
+    height: 0
+    right: 0
+    topZ: 0
+    width: 0
+    x: 0
+    y: 0
+    z: 0
+  }
+  Environment {
+    ambientBaseStrength: 0.4
+    bottom: 0
+    centerX: 0
+    centerY: 0
+    height: 0
+    right: 0
+    shadowStrength: 0.5
+    skyLightBase: 0.3
+    topZ: 0
+    width: 0
+    x: 0
+    y: 0
+    z: 0
+  }
+}
+==============================
+
+VERIFY: Assigned WorldPos to floor: (10,10,0.05)
+CalcLocalTransform [Floor] (floor): Local(10,10,0.05) + Parent(0,0) -> Global(10,10,0.05)
+  [HORIZONTAL] Floor (id: floor) - Profile: 20×0.1, Length: 20m
+ProcessRectPrism [Floor] (floor): GlobalTransform(10,10) Parent(0,0)
+Loading Component: ../examples/offset_demos/TBeam.qml
+VERIFY: Assigned WorldPos to : (0,0,0)
+CalcLocalTransform [Container] (): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+VERIFY: Assigned WorldPos to vertical_post: (1,16,2.5)
+CalcLocalTransform [Column] (vertical_post): Local(1,16,2.5) + Parent(0,0) -> Global(1,16,2.5)
+  [VERTICAL] Column (id: vertical_post) - Profile: 0.4×0.4, Length: 5m (vertical)
+ProcessRectPrism [Column] (vertical_post): GlobalTransform(1,16) Parent(0,0)
+  Visualizing axis for Column (id: vertical_post)
+DEBUG: Calling createAxisIndicator for vertical_post at WorldPos(1, 16, 2.5)
+  Created VERTICAL axis indicator from Z=0 to Z=5 (length: 5m)
+VERIFY: Assigned WorldPos to vertical_post1: (8,16,2.5)
+CalcLocalTransform [Column] (vertical_post1): Local(8,16,2.5) + Parent(0,0) -> Global(8,16,2.5)
+  [VERTICAL] Column (id: vertical_post1) - Profile: 0.4×0.4, Length: 5m (vertical)
+ProcessRectPrism [Column] (vertical_post1): GlobalTransform(8,16) Parent(0,0)
+  Visualizing axis for Column (id: vertical_post1)
+DEBUG: Calling createAxisIndicator for vertical_post1 at WorldPos(8, 16, 2.5)
+  Created VERTICAL axis indicator from Z=0 to Z=5 (length: 5m)
+VERIFY: Assigned WorldPos to vertical_post2: (16,16,2.5)
+CalcLocalTransform [Column] (vertical_post2): Local(16,16,2.5) + Parent(0,0) -> Global(16,16,2.5)
+  [VERTICAL] Column (id: vertical_post2) - Profile: 0.4×0.4, Length: 5m (vertical)
+ProcessRectPrism [Column] (vertical_post2): GlobalTransform(16,16) Parent(0,0)
+  Visualizing axis for Column (id: vertical_post2)
+DEBUG: Calling createAxisIndicator for vertical_post2 at WorldPos(16, 16, 2.5)
+  Created VERTICAL axis indicator from Z=0 to Z=5 (length: 5m)
+VERIFY: Assigned WorldPos to cross_bar: (0,0,0)
+CalcLocalTransform [Beam] (cross_bar): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: cross_bar) - Profile: 0.3×0.4, Length: 17m
+  [SUPPORT] Using world position of 'vertical_post': (1, 16, 2.5)
+  [SUPPORT] 'cross_bar' → 'vertical_post' (VERTICAL) at Z=5 (+5m from base)
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (1, 16, 5)
+  [ROTATION] Original offset: (0, -8.1, 0.2)
+  [ROTATION] Rotated offset: (8.1, 3.54062e-07, 0.2)
+  [ROTATION] Final center: (9.1, 16, 5.2)
+  [POSITION] Center: (9.1, 16, 5.2), BBox: [5 → 5.4]
+ProcessRectPrism [Beam] (cross_bar): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: cross_bar) at (1, 16, 5)
+  Created anchor point indicator at (1, 16, 5)
+Expanding Repeater (Array): 14 items
+Repeater expansion complete. New child count: 14
+VERIFY: Assigned WorldPos to horizontal_barx_0: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_0): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_0) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_0' → 'cross_bar' (HORIZONTAL) at (16.4, 16, 5.4) [+1.2m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (16.4, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (16.4, 12.6513, 6.72524)
+  [POSITION] Center: (16.4, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_0): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_0) at (16.4, 16, 5.4)
+  Created anchor point indicator at (16.4, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_1: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_1): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_1) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_1' → 'cross_bar' (HORIZONTAL) at (15.2, 16, 5.4) [+2.4m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (15.2, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (15.2, 12.6513, 6.72524)
+  [POSITION] Center: (15.2, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_1): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_1) at (15.2, 16, 5.4)
+  Created anchor point indicator at (15.2, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_2: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_2): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_2) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_2' → 'cross_bar' (HORIZONTAL) at (14, 16, 5.4) [+3.6m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (14, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (14, 12.6513, 6.72524)
+  [POSITION] Center: (14, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_2): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_2) at (14, 16, 5.4)
+  Created anchor point indicator at (14, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_3: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_3): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_3) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_3' → 'cross_bar' (HORIZONTAL) at (12.8, 16, 5.4) [+4.8m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (12.8, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (12.8, 12.6513, 6.72524)
+  [POSITION] Center: (12.8, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_3): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_3) at (12.8, 16, 5.4)
+  Created anchor point indicator at (12.8, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_4: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_4): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_4) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_4' → 'cross_bar' (HORIZONTAL) at (11.6, 16, 5.4) [+6m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (11.6, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (11.6, 12.6513, 6.72524)
+  [POSITION] Center: (11.6, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_4): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_4) at (11.6, 16, 5.4)
+  Created anchor point indicator at (11.6, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_5: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_5): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_5) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_5' → 'cross_bar' (HORIZONTAL) at (10.4, 16, 5.4) [+7.2m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (10.4, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (10.4, 12.6513, 6.72524)
+  [POSITION] Center: (10.4, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_5): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_5) at (10.4, 16, 5.4)
+  Created anchor point indicator at (10.4, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_6: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_6): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_6) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_6' → 'cross_bar' (HORIZONTAL) at (9.2, 16, 5.4) [+8.4m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (9.2, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (9.2, 12.6513, 6.72524)
+  [POSITION] Center: (9.2, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_6): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_6) at (9.2, 16, 5.4)
+  Created anchor point indicator at (9.2, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_7: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_7): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_7) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_7' → 'cross_bar' (HORIZONTAL) at (8, 16, 5.4) [+9.6m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (8, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (8, 12.6513, 6.72524)
+  [POSITION] Center: (8, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_7): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_7) at (8, 16, 5.4)
+  Created anchor point indicator at (8, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_8: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_8): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_8) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_8' → 'cross_bar' (HORIZONTAL) at (6.8, 16, 5.4) [+10.8m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (6.8, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (6.8, 12.6513, 6.72524)
+  [POSITION] Center: (6.8, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_8): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_8) at (6.8, 16, 5.4)
+  Created anchor point indicator at (6.8, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_9: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_9): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_9) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_9' → 'cross_bar' (HORIZONTAL) at (5.6, 16, 5.4) [+12m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (5.6, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (5.6, 12.6513, 6.72524)
+  [POSITION] Center: (5.6, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_9): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_9) at (5.6, 16, 5.4)
+  Created anchor point indicator at (5.6, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_10: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_10): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_10) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_10' → 'cross_bar' (HORIZONTAL) at (4.4, 16, 5.4) [+13.2m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (4.4, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (4.4, 12.6513, 6.72524)
+  [POSITION] Center: (4.4, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_10): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_10) at (4.4, 16, 5.4)
+  Created anchor point indicator at (4.4, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_11: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_11): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_11) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_11' → 'cross_bar' (HORIZONTAL) at (3.2, 16, 5.4) [+14.4m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (3.2, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (3.2, 12.6513, 6.72524)
+  [POSITION] Center: (3.2, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_11): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_11) at (3.2, 16, 5.4)
+  Created anchor point indicator at (3.2, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_12: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_12): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_12) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_12' → 'cross_bar' (HORIZONTAL) at (2, 16, 5.4) [+15.6m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (2, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (2, 12.6513, 6.72524)
+  [POSITION] Center: (2, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_12): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_12) at (2, 16, 5.4)
+  Created anchor point indicator at (2, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_13: (0,0,0)
+CalcLocalTransform [Beam] (horizontal_barx_13): Local(0,0,0) + Parent(0,0) -> Global(0,0,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_13) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_13' → 'cross_bar' (HORIZONTAL) at (0.800001, 16, 5.4) [+16.8m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (0.800001, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (0.800001, 12.6513, 6.72524)
+  [POSITION] Center: (0.800001, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_13): GlobalTransform(0,0) Parent(0,0)
+  Visualizing support point for Beam (id: horizontal_barx_13) at (0.800001, 16, 5.4)
+  Created anchor point indicator at (0.800001, 16, 5.4)
+Loading Component: ../examples/offset_demos/TBeam.qml
+VERIFY: Assigned WorldPos to : (5,5,0)
+CalcLocalTransform [Container] (): Local(5,5,0) + Parent(0,0) -> Global(5,5,0)
+VERIFY: Assigned WorldPos to vertical_post: (6,21,2.5)
+CalcLocalTransform [Column] (vertical_post): Local(1,16,2.5) + Parent(5,5) -> Global(6,21,2.5)
+  [VERTICAL] Column (id: vertical_post) - Profile: 0.4×0.4, Length: 5m (vertical)
+ProcessRectPrism [Column] (vertical_post): GlobalTransform(6,21) Parent(5,5)
+  Visualizing axis for Column (id: vertical_post)
+DEBUG: Calling createAxisIndicator for vertical_post at WorldPos(1, 16, 2.5)
+  Created VERTICAL axis indicator from Z=0 to Z=5 (length: 5m)
+VERIFY: Assigned WorldPos to vertical_post1: (13,21,2.5)
+CalcLocalTransform [Column] (vertical_post1): Local(8,16,2.5) + Parent(5,5) -> Global(13,21,2.5)
+  [VERTICAL] Column (id: vertical_post1) - Profile: 0.4×0.4, Length: 5m (vertical)
+ProcessRectPrism [Column] (vertical_post1): GlobalTransform(13,21) Parent(5,5)
+  Visualizing axis for Column (id: vertical_post1)
+DEBUG: Calling createAxisIndicator for vertical_post1 at WorldPos(8, 16, 2.5)
+  Created VERTICAL axis indicator from Z=0 to Z=5 (length: 5m)
+VERIFY: Assigned WorldPos to vertical_post2: (21,21,2.5)
+CalcLocalTransform [Column] (vertical_post2): Local(16,16,2.5) + Parent(5,5) -> Global(21,21,2.5)
+  [VERTICAL] Column (id: vertical_post2) - Profile: 0.4×0.4, Length: 5m (vertical)
+ProcessRectPrism [Column] (vertical_post2): GlobalTransform(21,21) Parent(5,5)
+  Visualizing axis for Column (id: vertical_post2)
+DEBUG: Calling createAxisIndicator for vertical_post2 at WorldPos(16, 16, 2.5)
+  Created VERTICAL axis indicator from Z=0 to Z=5 (length: 5m)
+VERIFY: Assigned WorldPos to cross_bar: (5,5,0)
+CalcLocalTransform [Beam] (cross_bar): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: cross_bar) - Profile: 0.3×0.4, Length: 17m
+  [SUPPORT] Using world position of 'vertical_post': (1, 16, 2.5)
+  [SUPPORT] 'cross_bar' → 'vertical_post' (VERTICAL) at Z=5 (+5m from base)
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (1, 16, 5)
+  [ROTATION] Original offset: (0, -8.1, 0.2)
+  [ROTATION] Rotated offset: (8.1, 3.54062e-07, 0.2)
+  [ROTATION] Final center: (9.1, 16, 5.2)
+  [POSITION] Center: (9.1, 16, 5.2), BBox: [5 → 5.4]
+ProcessRectPrism [Beam] (cross_bar): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: cross_bar) at (1, 16, 5)
+  Created anchor point indicator at (1, 16, 5)
+Expanding Repeater (Array): 14 items
+Repeater expansion complete. New child count: 14
+VERIFY: Assigned WorldPos to horizontal_barx_0: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_0): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_0) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_0' → 'cross_bar' (HORIZONTAL) at (16.4, 16, 5.4) [+1.2m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (16.4, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (16.4, 12.6513, 6.72524)
+  [POSITION] Center: (16.4, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_0): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_0) at (16.4, 16, 5.4)
+  Created anchor point indicator at (16.4, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_1: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_1): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_1) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_1' → 'cross_bar' (HORIZONTAL) at (15.2, 16, 5.4) [+2.4m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (15.2, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (15.2, 12.6513, 6.72524)
+  [POSITION] Center: (15.2, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_1): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_1) at (15.2, 16, 5.4)
+  Created anchor point indicator at (15.2, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_2: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_2): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_2) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_2' → 'cross_bar' (HORIZONTAL) at (14, 16, 5.4) [+3.6m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (14, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (14, 12.6513, 6.72524)
+  [POSITION] Center: (14, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_2): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_2) at (14, 16, 5.4)
+  Created anchor point indicator at (14, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_3: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_3): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_3) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_3' → 'cross_bar' (HORIZONTAL) at (12.8, 16, 5.4) [+4.8m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (12.8, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (12.8, 12.6513, 6.72524)
+  [POSITION] Center: (12.8, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_3): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_3) at (12.8, 16, 5.4)
+  Created anchor point indicator at (12.8, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_4: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_4): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_4) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_4' → 'cross_bar' (HORIZONTAL) at (11.6, 16, 5.4) [+6m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (11.6, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (11.6, 12.6513, 6.72524)
+  [POSITION] Center: (11.6, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_4): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_4) at (11.6, 16, 5.4)
+  Created anchor point indicator at (11.6, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_5: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_5): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_5) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_5' → 'cross_bar' (HORIZONTAL) at (10.4, 16, 5.4) [+7.2m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (10.4, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (10.4, 12.6513, 6.72524)
+  [POSITION] Center: (10.4, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_5): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_5) at (10.4, 16, 5.4)
+  Created anchor point indicator at (10.4, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_6: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_6): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_6) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_6' → 'cross_bar' (HORIZONTAL) at (9.2, 16, 5.4) [+8.4m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (9.2, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (9.2, 12.6513, 6.72524)
+  [POSITION] Center: (9.2, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_6): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_6) at (9.2, 16, 5.4)
+  Created anchor point indicator at (9.2, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_7: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_7): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_7) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_7' → 'cross_bar' (HORIZONTAL) at (8, 16, 5.4) [+9.6m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (8, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (8, 12.6513, 6.72524)
+  [POSITION] Center: (8, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_7): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_7) at (8, 16, 5.4)
+  Created anchor point indicator at (8, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_8: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_8): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_8) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_8' → 'cross_bar' (HORIZONTAL) at (6.8, 16, 5.4) [+10.8m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (6.8, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (6.8, 12.6513, 6.72524)
+  [POSITION] Center: (6.8, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_8): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_8) at (6.8, 16, 5.4)
+  Created anchor point indicator at (6.8, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_9: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_9): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_9) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_9' → 'cross_bar' (HORIZONTAL) at (5.6, 16, 5.4) [+12m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (5.6, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (5.6, 12.6513, 6.72524)
+  [POSITION] Center: (5.6, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_9): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_9) at (5.6, 16, 5.4)
+  Created anchor point indicator at (5.6, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_10: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_10): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_10) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_10' → 'cross_bar' (HORIZONTAL) at (4.4, 16, 5.4) [+13.2m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (4.4, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (4.4, 12.6513, 6.72524)
+  [POSITION] Center: (4.4, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_10): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_10) at (4.4, 16, 5.4)
+  Created anchor point indicator at (4.4, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_11: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_11): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_11) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_11' → 'cross_bar' (HORIZONTAL) at (3.2, 16, 5.4) [+14.4m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (3.2, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (3.2, 12.6513, 6.72524)
+  [POSITION] Center: (3.2, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_11): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_11) at (3.2, 16, 5.4)
+  Created anchor point indicator at (3.2, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_12: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_12): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_12) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_12' → 'cross_bar' (HORIZONTAL) at (2, 16, 5.4) [+15.6m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (2, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (2, 12.6513, 6.72524)
+  [POSITION] Center: (2, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_12): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_12) at (2, 16, 5.4)
+  Created anchor point indicator at (2, 16, 5.4)
+VERIFY: Assigned WorldPos to horizontal_barx_13: (5,5,0)
+CalcLocalTransform [Beam] (horizontal_barx_13): Local(0,0,0) + Parent(5,5) -> Global(5,5,0)
+  [HORIZONTAL] Beam (id: horizontal_barx_13) - Profile: 0.1×0.2, Length: 8m
+  [SUPPORT] Using world position of 'cross_bar': (9.1, 16, 5.2)
+  [SUPPORT] Element 'cross_bar' has rotation (rotZ=90°), axis direction: (-1, -4.37114e-08, 0)
+  [SUPPORT] 'horizontal_barx_13' → 'cross_bar' (HORIZONTAL) at (0.800001, 16, 5.4) [+16.8m from back along axis]
+  [OFFSET] supportOffset=0.4m from back of horizontal element
+  [ROTATION] Rotating around support point: (0.800001, 16, 5.4)
+  [ROTATION] Original offset: (0, -3.6, 0.1)
+  [ROTATION] Rotated offset: (0, -3.34869, 1.32524)
+  [ROTATION] Final center: (0.800001, 12.6513, 6.72524)
+  [POSITION] Center: (0.800001, 12.6513, 6.72524), BBox: [5.26319 → 8.18729]
+ProcessRectPrism [Beam] (horizontal_barx_13): GlobalTransform(5,5) Parent(5,5)
+  Visualizing support point for Beam (id: horizontal_barx_13) at (0.800001, 16, 5.4)
+  Created anchor point indicator at (0.800001, 16, 5.4)
+Processing Sun element
+  Date: 2025-06-21 12:00
+  Location: Lat=0°, Lon=0°
+  Sun elevation: 66.5652°
+  Sun azimuth: 8.53774e-07° (from North)
+  Sun position: (5.92626e-07, 39.7704, 91.7514)
+Processing Environment element
+  Environment configuration:
+    Ambient base: 0.4
+    Sky light base: 0.3
+    Ground light: 0.15
+    AO range: 0.7 - 1
+    Shadow strength: 0.5
+Adding InstancedMesh group '_1.000000' with 1 instances.
+Total de meshes generados: 157
+
+=== FINAL MESH POSITIONS LOG ===
+Index, X, Y, Z
+Mesh_0, 0, 0, 0
+Mesh_1, 0, 0, 0
+Mesh_2, 0, 0, 0
+Mesh_3, 1, 16, 2.5
+Mesh_4, 1, 16, 2.5
+Mesh_5, 1, 16, 0
+Mesh_6, 1, 16, 0
+Mesh_7, 1, 16, 0
+Mesh_8, 8, 16, 2.5
+Mesh_9, 8, 16, 2.5
+Mesh_10, 8, 16, 0
+Mesh_11, 8, 16, 0
+Mesh_12, 8, 16, 0
+Mesh_13, 16, 16, 2.5
+Mesh_14, 16, 16, 2.5
+Mesh_15, 16, 16, 0
+Mesh_16, 16, 16, 0
+Mesh_17, 16, 16, 0
+Mesh_18, 0, 0, 0
+Mesh_19, 1, 16, 5
+Mesh_20, 1, 16, 5
+Mesh_21, 1, 16, 5
+Mesh_22, 0, 0, 0
+Mesh_23, 16.4, 16, 5.4
+Mesh_24, 16.4, 16, 5.4
+Mesh_25, 16.4, 16, 5.4
+Mesh_26, 0, 0, 0
+Mesh_27, 15.2, 16, 5.4
+Mesh_28, 15.2, 16, 5.4
+Mesh_29, 15.2, 16, 5.4
+Mesh_30, 0, 0, 0
+Mesh_31, 14, 16, 5.4
+Mesh_32, 14, 16, 5.4
+Mesh_33, 14, 16, 5.4
+Mesh_34, 0, 0, 0
+Mesh_35, 12.8, 16, 5.4
+Mesh_36, 12.8, 16, 5.4
+Mesh_37, 12.8, 16, 5.4
+Mesh_38, 0, 0, 0
+Mesh_39, 11.6, 16, 5.4
+Mesh_40, 11.6, 16, 5.4
+Mesh_41, 11.6, 16, 5.4
+Mesh_42, 0, 0, 0
+Mesh_43, 10.4, 16, 5.4
+Mesh_44, 10.4, 16, 5.4
+Mesh_45, 10.4, 16, 5.4
+Mesh_46, 0, 0, 0
+Mesh_47, 9.2, 16, 5.4
+Mesh_48, 9.2, 16, 5.4
+Mesh_49, 9.2, 16, 5.4
+Mesh_50, 0, 0, 0
+Mesh_51, 8, 16, 5.4
+Mesh_52, 8, 16, 5.4
+Mesh_53, 8, 16, 5.4
+Mesh_54, 0, 0, 0
+Mesh_55, 6.8, 16, 5.4
+Mesh_56, 6.8, 16, 5.4
+Mesh_57, 6.8, 16, 5.4
+Mesh_58, 0, 0, 0
+Mesh_59, 5.6, 16, 5.4
+Mesh_60, 5.6, 16, 5.4
+Mesh_61, 5.6, 16, 5.4
+Mesh_62, 0, 0, 0
+Mesh_63, 4.4, 16, 5.4
+Mesh_64, 4.4, 16, 5.4
+Mesh_65, 4.4, 16, 5.4
+Mesh_66, 0, 0, 0
+Mesh_67, 3.2, 16, 5.4
+Mesh_68, 3.2, 16, 5.4
+Mesh_69, 3.2, 16, 5.4
+Mesh_70, 0, 0, 0
+Mesh_71, 2, 16, 5.4
+Mesh_72, 2, 16, 5.4
+Mesh_73, 2, 16, 5.4
+Mesh_74, 0, 0, 0
+Mesh_75, 0.800001, 16, 5.4
+Mesh_76, 0.800001, 16, 5.4
+Mesh_77, 0.800001, 16, 5.4
+Mesh_78, 5, 5, 0
+Mesh_79, 5, 5, 0
+Mesh_80, 5, 5, 0
+Mesh_81, 6, 21, 2.5
+Mesh_82, 1, 16, 2.5
+Mesh_83, 1, 16, 0
+Mesh_84, 1, 16, 0
+Mesh_85, 1, 16, 0
+Mesh_86, 13, 21, 2.5
+Mesh_87, 8, 16, 2.5
+Mesh_88, 8, 16, 0
+Mesh_89, 8, 16, 0
+Mesh_90, 8, 16, 0
+Mesh_91, 21, 21, 2.5
+Mesh_92, 16, 16, 2.5
+Mesh_93, 16, 16, 0
+Mesh_94, 16, 16, 0
+Mesh_95, 16, 16, 0
+Mesh_96, 5, 5, 0
+Mesh_97, 1, 16, 5
+Mesh_98, 1, 16, 5
+Mesh_99, 1, 16, 5
+Mesh_100, 5, 5, 0
+Mesh_101, 16.4, 16, 5.4
+Mesh_102, 16.4, 16, 5.4
+Mesh_103, 16.4, 16, 5.4
+Mesh_104, 5, 5, 0
+Mesh_105, 15.2, 16, 5.4
+Mesh_106, 15.2, 16, 5.4
+Mesh_107, 15.2, 16, 5.4
+Mesh_108, 5, 5, 0
+Mesh_109, 14, 16, 5.4
+Mesh_110, 14, 16, 5.4
+Mesh_111, 14, 16, 5.4
+Mesh_112, 5, 5, 0
+Mesh_113, 12.8, 16, 5.4
+Mesh_114, 12.8, 16, 5.4
+Mesh_115, 12.8, 16, 5.4
+Mesh_116, 5, 5, 0
+Mesh_117, 11.6, 16, 5.4
+Mesh_118, 11.6, 16, 5.4
+Mesh_119, 11.6, 16, 5.4
+Mesh_120, 5, 5, 0
+Mesh_121, 10.4, 16, 5.4
+Mesh_122, 10.4, 16, 5.4
+Mesh_123, 10.4, 16, 5.4
+Mesh_124, 5, 5, 0
+Mesh_125, 9.2, 16, 5.4
+Mesh_126, 9.2, 16, 5.4
+Mesh_127, 9.2, 16, 5.4
+Mesh_128, 5, 5, 0
+Mesh_129, 8, 16, 5.4
+Mesh_130, 8, 16, 5.4
+Mesh_131, 8, 16, 5.4
+Mesh_132, 5, 5, 0
+Mesh_133, 6.8, 16, 5.4
+Mesh_134, 6.8, 16, 5.4
+Mesh_135, 6.8, 16, 5.4
+Mesh_136, 5, 5, 0
+Mesh_137, 5.6, 16, 5.4
+Mesh_138, 5.6, 16, 5.4
+Mesh_139, 5.6, 16, 5.4
+Mesh_140, 5, 5, 0
+Mesh_141, 4.4, 16, 5.4
+Mesh_142, 4.4, 16, 5.4
+Mesh_143, 4.4, 16, 5.4
+Mesh_144, 5, 5, 0
+Mesh_145, 3.2, 16, 5.4
+Mesh_146, 3.2, 16, 5.4
+Mesh_147, 3.2, 16, 5.4
+Mesh_148, 5, 5, 0
+Mesh_149, 2, 16, 5.4
+Mesh_150, 2, 16, 5.4
+Mesh_151, 2, 16, 5.4
+Mesh_152, 5, 5, 0
+Mesh_153, 0.800001, 16, 5.4
+Mesh_154, 0.800001, 16, 5.4
+Mesh_155, 0.800001, 16, 5.4
+InstancedGroup_156 (Count: 1)
+================================
+
+Estructura cargada desde ../examples/offset_demos/structure_component_test.qml
+
+========================================
+OpenGL Structure Viewer initialized!
+========================================
+Camera Controls:
+  WASD - Move
+  Alt+Mouse - Look around (rotar cámara)
+  Ctrl+Mouse - Alternative movement
+  Ctrl+Alt+Mouse - Vertical movement
+  T - Toggle auto tour
+
+File Selection (Keyboard):
+  1 - Grid 5x5 (structure_grid.qml)
+  2 - Grid 3x3 (structure_grid_simple.qml)
+  3 - Advanced 4x4 (structure_advanced.qml)
+  4 - Simple 4 columns (structure_simple.qml)
+  5 - With Textures (structure_textures.qml)
+  R - Reload current file
+
+View Options:
+  V - Toggle top-down view (vista en planta)
+  F - Toggle wireframe mode
+  L - Toggle shadows
+  P - Save screenshot (PNG)
+
+Other:
+  ESC - Exit
+========================================
+Current: ../examples/offset_demos/structure_component_test.qml
+========================================
+
+First frame rendering...
+Interactive Mode: 'cross_bar' found (Left/Right to rotate)
+--- START RENDER LOG (First Frame) ---
+Maze::Draw iterating over 157 meshes.
+  [InstancedMesh] Drawing 1 instances. Texture: 
+--- END RENDER LOG ---
+Mouse at: 1624.87, 883.895
+Mouse at: 1564.16, 470.219
+Mouse at: 1795.73, 162.949
+Mouse at: 1873.05, 48.7227
+Mouse at: 1763.5, 181.676
+Mouse at: 1518.09, 383.055
+Mouse at: 1484.7, 498.164
+Mouse at: 1466.25, 588.668
+Mouse at: 1754.31, 164.988
+Mouse at: 1872.64, 23.3125

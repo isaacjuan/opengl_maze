@@ -1,0 +1,44 @@
+# Configuración de estructura de cubierta
+# Sintaxis simple: PARAMETRO = VALOR
+
+# Dimensiones del laberinto
+MAZE_WIDTH = 20.0
+MAZE_DEPTH = 20.0
+
+# Altura de la estructura
+BASE_HEIGHT = 2.0      # Altura de las paredes (base de las vigas)
+PEAK_HEIGHT = 5.5      # Altura del cumbrero (punto más alto)
+OVERHANG = 1.0         # Extensión más allá de los bordes del laberinto
+
+# Dimensiones de vigas (en metros, ej: 0.1 = 10cm)
+BEAM_WIDTH = 0.1       # Ancho de viga (10 cm)
+BEAM_HEIGHT = 0.2      # Alto de viga (20 cm)
+
+# Cumbrero (viga horizontal en la cima)
+RIDGE_WIDTH = 0.1      # Ancho del cumbrero
+RIDGE_HEIGHT = 0.2     # Alto del cumbrero
+
+# Vigas inclinadas
+NUM_RAFTERS = 12       # Número de vigas (cerchas) a lo largo del laberinto
+RAFTER_SPACING = AUTO  # AUTO calcula automáticamente, o especificar valor numérico
+
+# Tipo de cubierta
+ROOF_TYPE = GABLE      # GABLE (dos aguas), HIP (cuatro aguas), FLAT (plana)
+
+# Columnas de soporte
+USE_COLUMNS = true     # Activar columnas que sostienen la cubierta
+COLUMN_WIDTH = 0.3     # Ancho de columna (30 cm)
+COLUMN_DEPTH = 0.3     # Profundidad de columna (30 cm)
+COLUMN_INTERVAL = 2    # Colocar columna cada X vigas (ej: 2 = cada 2 vigas)
+COLUMN_BASE_Y = 0.0    # Altura base de las columnas (desde el suelo)
+
+# Paredes del laberinto
+SHOW_MAZE_WALLS = false  # true = mostrar paredes del laberinto, false = solo estructura
+
+# Piso
+SHOW_FLOOR = true      # Mostrar plataforma de piso
+FLOOR_Y = 0.0          # Altura del piso
+
+# Material/Textura
+USE_TEXTURE = true     # Aplicar textura de madera
+TEXTURE_SCALE = 1.0    # Escala de repetición de textura

@@ -1,0 +1,56 @@
+[  6%] Building CXX object CMakeFiles/opengl_maze.dir/src/StructureBuilder.cpp.o
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp: In member function ‘void StructureBuilder::processRepeater(QMLElement*, QMLElement*, const LocalTransform&)’:
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:280:35: error: qualified-id in declaration before ‘(’ token
+  280 | void StructureBuilder::processGrid(QMLElement* grid, QMLElement* root, const LocalTransform& parentTransform) {
+      |                                   ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:388:47: error: qualified-id in declaration before ‘(’ token
+  388 | void StructureBuilder::processRectangularPrism(QMLElement* element, QMLElement* root, const LocalTransform& parentTransform) {
+      |                                               ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:582:37: error: qualified-id in declaration before ‘(’ token
+  582 | void StructureBuilder::processRafter(QMLElement* rafter, const LocalTransform& parentTransform) {
+      |                                     ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:602:39: error: qualified-id in declaration before ‘(’ token
+  602 | Mesh* StructureBuilder::createCubeMesh(float x, float y, float z, float width, float height, float depth) {
+      |                                       ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:711:41: error: qualified-id in declaration before ‘(’ token
+  711 | Mesh* StructureBuilder::createRafterMesh(float x, float startY, float startZ, float endY, float endZ,
+      |                                         ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:760:48: error: qualified-id in declaration before ‘(’ token
+  760 | void StructureBuilder::processTextureForElement(QMLElement* element, Mesh* mesh) {
+      |                                                ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:806:57: error: qualified-id in declaration before ‘(’ token
+  806 | LocalTransform StructureBuilder::calculateLocalTransform(QMLElement* element, const LocalTransform& parentTransform) {
+      |                                                         ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:855:50: error: qualified-id in declaration before ‘(’ token
+  855 | void StructureBuilder::createBoundingBoxWireframe(float x, float y, float baseZ,
+      |                                                  ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:900:50: error: qualified-id in declaration before ‘(’ token
+  900 | void StructureBuilder::createAnchorPointIndicator(float x, float y, float z, float size, const std::string& color) {
+      |                                                  ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:931:43: error: qualified-id in declaration before ‘(’ token
+  931 | void StructureBuilder::createAxisIndicator(float x, float y, float z,
+      |                                           ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:979:34: error: qualified-id in declaration before ‘(’ token
+  979 | void StructureBuilder::createEdge(const glm::vec3& start, const glm::vec3& end,
+      |                                  ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:1027:39: error: qualified-id in declaration before ‘(’ token
+ 1027 | void StructureBuilder::createAxisGizmo(const glm::vec3& position, const glm::vec3& rotation) {
+      |                                       ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:1058:41: error: qualified-id in declaration before ‘(’ token
+ 1058 | bool StructureBuilder::validateDimension(float value, const std::string& name,
+      |                                         ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:1074:34: error: qualified-id in declaration before ‘(’ token
+ 1074 | void StructureBuilder::processSun(QMLElement* sun) {
+      |                                  ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:1106:42: error: qualified-id in declaration before ‘(’ token
+ 1106 | void StructureBuilder::processEnvironment(QMLElement* environment) {
+      |                                          ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:1141:2: error: expected ‘}’ at end of input
+ 1141 | }
+      |  ^
+/home/juan/Sync/opengl_maze/src/StructureBuilder.cpp:164:119: nota: to match this ‘{’
+  164 | void StructureBuilder::processRepeater(QMLElement* repeater, QMLElement* root, const LocalTransform& parentTransform) {
+      |                                                                                                                       ^
+make[2]: *** [CMakeFiles/opengl_maze.dir/build.make:191: CMakeFiles/opengl_maze.dir/src/StructureBuilder.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:87: CMakeFiles/opengl_maze.dir/all] Error 2
+make: *** [Makefile:91: all] Error 2
