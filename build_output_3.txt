@@ -1,3 +1,0 @@
-[  6%] Building CXX object CMakeFiles/opengl_maze.dir/src/StructureBuilder.cpp.o
-[ 12%] Linking CXX executable opengl_maze
-[100%] Built target opengl_maze

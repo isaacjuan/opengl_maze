@@ -51,3 +51,22 @@ __pycache__/
 .Python
 env/
 venv/
+
+# Build outputs and logs
+build_output*.txt
+render_log*.txt
+test_debug*.txt
+test_output.txt
+camera_state.txt
+
+# Screenshots
+screenshot_*.png
+docs/images/screenshots/
+
+# Executables
+examples_pub_obs
+test_reactive
+
+# Temporary files
+*.tmp
+*.bak
